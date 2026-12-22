@@ -1,0 +1,106 @@
+import { describe, expect, test } from 'vitest'
+import { listarChapas } from '../dominio/chapas'
+import { SECOES } from './secoes'
+
+const chapas = listarChapas(SECOES)
+
+/** chave "SECAO[|SUB]" → { modelo: qtd } */
+function contar(): Record<string, Record<string, number>> {
+  const r: Record<string, Record<string, number>> = {}
+  for (const c of chapas) {
+    const k = c.secaoId + (c.subId ? '|' + c.subId : '')
+    r[k] ??= {}
+    r[k][c.modelo] = (r[k][c.modelo] ?? 0) + 1
+  }
+  return r
+}
+
+const FUNDOS = ['FUNDO-01', 'FUNDO-02', 'FUNDO-03']
+/** fundo inteiro remontado: 40 colunas por fileira (borda com 20) */
+const fundoInteiro = () => FUNDOS.map(id => SECOES.find(s => s.id === id)!.sub[0].matriz)
+  .reduce((a, m) => a.map((l, i) => [...l, ...m[i]]))
+const R = (m: string, n: number) => Array(n).fill(m)
+
+test('chapas de fundo, somadas, têm as quantidades do desenho', () => {
+  const soma: Record<string, number> = {}
+  for (const id of FUNDOS) for (const [m, n] of Object.entries(contar()[id])) soma[m] = (soma[m] ?? 0) + n
+  // desenho: 120 chapas 826 visíveis + as escondidas atrás dos divisores (6 por calota)
+  expect(soma).toEqual({ P826: 124, P827: 28, P808: 16, P810: 16, P809: 4, P811: 4, P812: 2, P814: 16, P815: 2 })
+  expect(FUNDOS.map(id => chapas.filter(c => c.secaoId === id).length)).toEqual([66, 80, 66])
+})
+
+test('borda: 812 nas pontas; Fundo 01 e 03 com 6, Fundo 02 com 8 (as da linha da capota 801 e as 815)', () => {
+  const borda = (id: string) => SECOES.find(s => s.id === id)!.sub[0].matriz[0]
+  expect(borda('FUNDO-01')).toEqual(['P812', ...R('P814', 5)])
+  expect(borda('FUNDO-02')).toEqual([...R('P814', 3), 'P815', 'P815', ...R('P814', 3)])
+  expect(borda('FUNDO-03')).toEqual([...R('P814', 5), 'P812'])
+})
+
+test('Fundo 01 e 03: 5 fileiras × 12 colunas (808, 809 e afins)', () => {
+  for (const id of ['FUNDO-01', 'FUNDO-03']) {
+    const m = SECOES.find(s => s.id === id)!.sub[0].matriz.slice(1)
+    expect(m).toHaveLength(5)
+    for (const l of m) expect(l.filter(Boolean)).toHaveLength(12)
+  }
+})
+
+test('Fundo 02: 6 chapas acima de cada calota + 5 fileiras × 12 colunas no meio', () => {
+  const m = SECOES.find(s => s.id === 'FUNDO-02')!.sub[0].matriz.slice(1)
+  const calota = (c0: number) => m.flatMap(l => l.slice(c0, c0 + 2)).filter(Boolean)
+  expect(calota(0)).toHaveLength(6)
+  expect(calota(14)).toHaveLength(6)
+  // a calota ocupa as 2 fileiras de baixo
+  for (const l of m.slice(3)) for (const c of [0, 1, 14, 15]) expect(l[c]).toBeNull()
+  expect(m.flatMap(l => l.slice(2, 14)).filter(Boolean)).toHaveLength(60)
+})
+
+test('fundo: borda de 20 chapas de 2 colunas; última fileira como no desenho', () => {
+  const m = fundoInteiro()
+  expect(m[0]).toEqual(['P812', ...R('P814', 8), 'P815', 'P815', ...R('P814', 8), 'P812'])
+  expect(m[5].flatMap((x, i) => (x ? [] : [i]))).toEqual([12, 13, 26, 27])
+  expect(m[4].flatMap((x, i) => (x ? [] : [i]))).toEqual([12, 13, 26, 27])
+  expect(m[5].slice(0, 12)).toEqual(['P809', 'P809', ...R('P827', 10)])
+  expect(m[5].slice(14, 26)).toEqual([...R('P827', 4), ...R('P811', 4), ...R('P827', 4)])
+})
+
+test('fundo: Fundo 02 começa na calota 01; o divisor fica no meio dela', () => {
+  const x0 = FUNDOS.map(id => SECOES.find(s => s.id === id)!.transform.pos[0])
+  const col = 16 / 40
+  expect(x0[0]).toBeCloseTo(-8, 6)
+  expect(x0[1]).toBeCloseTo(-8 + 12 * col, 6)
+  expect(x0[2]).toBeCloseTo(-8 + 28 * col, 6)
+})
+
+test('lados: pilhas por coluna como no desenho (traseira → frente)', () => {
+  const colunas = (id: string) => {
+    const s = SECOES.find(x => x.id === id)!
+    const m = s.sub[0].matriz.slice(1)
+    const cols = Array.from({ length: 12 }, (_, c) => m.map(l => l[c]).filter(Boolean).map(x => x!.slice(1)).join(','))
+    return s.transform.rot[1] > 0 ? cols.reverse() : cols // ESQ é desenhado da frente para trás
+  }
+  expect(colunas('LADO-DIR')).toEqual(['829', '819', '823,822', '823,819', '816,822', '816,819', '816,823,822', '816,823,819',
+    '816,816,822', '816,816,819', '816,816,823,822', '816,816,823,820'])
+  expect(colunas('LADO-ESQ')).toEqual(['828', '817', '823,821', '823,817', '816,821', '816,817', '816,823,821', '816,823,817',
+    '816,816,821', '816,816,817', '816,816,823,821', '816,816,823,818'])
+})
+
+test('totais: frente 107, lados 64, fundo 212, total 383', () => {
+  const grupo = (g: string) => chapas.filter(c => SECOES.find(s => s.id === c.secaoId)!.grupo === g).length
+  expect(grupo('frente')).toBe(107)
+  expect(grupo('lados')).toBe(64)
+  expect(grupo('fundo')).toBe(212)
+  expect(chapas).toHaveLength(383)
+})
+
+test('seções, ordem, grupos e ações', () => {
+  expect(SECOES.map(s => s.id)).toEqual(['COMPORTA-01', 'COMPORTA-02', 'COMPORTA-03', 'GALERIA-01', 'GALERIA-02', 'GALERIA-03', 'LADO-ESQ', 'LADO-DIR', 'FUNDO-01', 'FUNDO-02', 'FUNDO-03'])
+  for (const s of SECOES) {
+    const fundo = s.id.startsWith('FUNDO')
+    expect(s.acao).toBe(fundo ? 'reparo' : 'troca')
+    expect(s.grupo).toBe(fundo ? 'fundo' : s.id.startsWith('LADO') ? 'lados' : 'frente')
+  }
+})
+
+test('IDs únicos', () => {
+  expect(new Set(chapas.map(c => c.id)).size).toBe(383)
+})

@@ -1,0 +1,186 @@
+.report{--vg:var(--ye);--vg-ink:var(--ye-ink);overflow-y:auto;padding:28px 36px 56px;display:flex;flex-direction:column;gap:36px;font-variant-numeric:tabular-nums}
+.report[data-vagao=vagao-01]{--vg:var(--mg);--vg-ink:var(--mg)}
+.report header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+.report h1{margin:0;font:800 32px/1.15 Montserrat,sans-serif;letter-spacing:-.015em;color:var(--vg-ink);text-wrap:balance}
+.report header p{margin:4px 0 0}
+.report h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 14px;font:700 17px/1.3 Montserrat,sans-serif}
+.report h2 small{font-size:13px;font-weight:500;color:var(--mu)}
+.report h3{margin:0 0 6px;font:600 13px/1.3 Montserrat,sans-serif;color:var(--mu);text-align:center}
+
+/* linha de situação: uma faixa só, sem cartões */
+.resumo{display:flex;flex-wrap:wrap;margin:0;padding:16px 0;border-block:1px solid var(--ln);row-gap:16px}
+.resumo>div{padding:0 32px;border-left:1px solid var(--ln)}
+.resumo>div:first-child{padding-left:0;border-left:0}
+.resumo dt{font-size:13px;color:var(--mu)}
+.resumo dd{display:flex;align-items:baseline;gap:8px;margin:0;font:700 26px/1.3 Montserrat,sans-serif;white-space:nowrap}
+.resumo small{font-size:13px;font-weight:500;color:var(--mu)}
+.resumo .situacao dd{text-transform:capitalize}
+.resumo .atrasado dd,.report .negativo{color:var(--em-ink)}
+.resumo .adiantado dd,.resumo .no-prazo dd{color:#2F7D3E}
+.resumo .a-iniciar dd{color:var(--mu)}
+.resumo .a-iniciar dd::first-letter{text-transform:uppercase}
+
+.fases{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fases li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;gap:16px}
+.fase{font-size:14px;line-height:1.35}
+.fase b{color:var(--vg-ink);margin-right:2px}
+.fase small{display:block;font-size:12px;color:var(--mu)}
+.trilho{position:relative;height:30px;margin-right:56px}
+.trilho .publicado{position:absolute;top:0;height:12px;background:color-mix(in srgb,var(--vg) 30%,#fff);border-radius:4px}
+.trilho .real{position:absolute;top:17px;height:13px;border-radius:4px}
+/* datas: marcador por semana no alto e uma linha leve atrás das barras */
+.fases .eixo{margin-bottom:-4px}
+.escala{position:relative;height:15px;margin-right:56px}
+.escala span{position:absolute;top:0;transform:translateX(-50%);font-size:11px;line-height:15px;color:var(--mu);white-space:nowrap}
+.trilho .dia{position:absolute;top:-5px;bottom:-5px;width:1px;background:var(--ln)}
+.trilho .real{background:var(--vg-ink)}
+.trilho .hoje{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink);z-index:1}
+.trilho .feito{position:absolute;top:15px;font-size:14px;font-weight:800;line-height:17px;color:var(--vg-ink)}
+.trilho .feito.previsto{top:-3px}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--ln);list-style:none;font-size:13px;color:var(--mu)}
+.legenda li{display:flex;align-items:center;gap:6px}
+.legenda b{font:800 14px/1 Montserrat,sans-serif;color:var(--vg-ink)}
+.legenda i{display:inline-block;width:26px;height:10px;border-radius:3px}
+.legenda .publicado{background:color-mix(in srgb,var(--vg) 30%,#fff)}
+.legenda .real{background:var(--vg-ink)}
+
+.colunas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}
+.colunas>div{display:grid;gap:36px}
+.curva{display:block;width:100%;height:auto}
+.curva.papel{display:none}
+.curva text{fill:var(--mu);font:500 13px Montserrat,sans-serif}
+.curva .grade{stroke:#ECECEC}
+.curva .previsto{fill:none;stroke:#8C8C8C;stroke-width:2;stroke-dasharray:6 4}
+.curva .real{fill:none;stroke:var(--vg);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.curva .ponto{fill:var(--vg)}
+.curva .valor{fill:var(--vg-ink);font-weight:700;font-size:15px;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.curva .folga{stroke:var(--vg-ink);stroke-width:1.5;stroke-dasharray:3 3}
+.curva .ponto-base{fill:#fff;stroke:var(--vg-ink);stroke-width:2}
+.curva .folga-texto{font-weight:600}
+.curva .linha-hoje{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:13px;color:var(--mu)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.traco{width:18px;border-top:3px solid var(--vg)}
+.traco.previsto{border-top:2px dashed #8C8C8C}
+.traco.linha-hoje{border-top:2px dotted var(--ink)}
+.cor{width:10px;height:10px;border-radius:2px}
+
+.piso{display:grid;column-gap:6px;align-items:end}
+.outras{display:grid;gap:22px;margin-top:22px}
+.frente,.lados{display:grid;gap:18px 28px;align-items:start}
+.lados{grid-template-columns:repeat(2,minmax(0,1fr))}
+.secao{display:grid;gap:6px;align-content:start}
+.secao .grade-chapas{max-width:240px;width:100%;margin-inline:auto}
+.secao h4{margin:0 0 4px;text-align:center;font:600 11px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.grade-chapas{display:grid;gap:2px}
+.chapa{display:grid;place-items:center;aspect-ratio:1;min-height:8px;border:0;border-radius:2px;padding:0;font:700 10px/1 Montserrat,sans-serif}
+.chapa.larga{aspect-ratio:2.06}
+.chapa.escura{color:#fff}
+.chapa:hover{outline:2px solid var(--ink);outline-offset:1px}
+.chapa.fora,.cor.fora{background:repeating-linear-gradient(45deg,#fff 0 2px,var(--ln) 2px 4px)}
+
+.diario .rolagem{position:relative;max-height:max(420px,72vh);overflow:auto;border-bottom:1px solid var(--ln)}
+.diario table{width:100%;border-collapse:collapse;font-size:14px}
+.diario th{position:sticky;top:0;z-index:1;background:#fff;text-align:left;font-size:12px;font-weight:600;color:var(--mu);padding:0 6px 8px;border-bottom:1px solid var(--ln)}
+.diario td{padding:3px 6px;border-bottom:1px solid #EEE;white-space:nowrap}
+.diario .texto{width:100%;white-space:normal}
+.diario tr.hoje{background:color-mix(in srgb,var(--vg) 10%,#fff);font-weight:700}
+.diario tr.futuro td{color:var(--mu)}
+.diario input,.diario textarea{background:transparent;border:1px solid transparent;border-radius:6px;padding:6px;min-height:36px;font-size:14px;font-weight:500}
+.diario input{width:58px}
+.diario textarea{display:block;width:100%;min-width:130px;resize:none;field-sizing:content}
+.diario input:hover,.diario textarea:hover{border-color:var(--ln);background:#fff}
+.diario input:focus,.diario textarea:focus{background:#fff;border-color:var(--ye)}
+.diario textarea:focus{resize:vertical}
+.diario tr.futuro input{color:var(--mu)}
+
+/* a tabela acompanha a rolagem da coluna da curva e do mapa */
+@media(min-width:1101px){.colunas>.diario{position:sticky;top:0}}
+@media(max-width:1100px){.colunas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .report{padding:20px 16px 32px;gap:28px}
+  .report h1{font-size:24px}
+  .resumo>div{flex:1 1 50%;padding:0 12px 0 0;border-left:0}
+  .resumo dd{font-size:22px;flex-wrap:wrap;white-space:normal}
+  .fases li{grid-template-columns:minmax(0,1fr);gap:4px 10px}
+  .fases .eixo>span:first-child{display:none}
+  .curva text{font-size:19px}
+  .curva .valor{font-size:21px}
+  .chapa{font-size:8px}
+  .diario .rolagem{max-height:60vh}
+  .diario td,.diario th{padding-inline:3px}
+  .diario input{width:46px;padding:6px 2px}
+  .diario textarea{min-width:96px}
+}
+
+/* PDF: tudo numa folha A4 paisagem. Pacotes e curva à esquerda, diário à direita e o mapa de
+   chapas em faixa embaixo; tamanhos reduzidos para caber sem quebrar de página. */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html,body,#root{height:auto;overflow:visible;background:#fff}
+  .app{display:block;height:auto}
+  .menu,.toggle,.aviso{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  .report{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-auto-rows:min-content;gap:10px 22px;overflow:visible;padding:0;break-after:avoid;font-size:11px}
+  .report>header,.report>.resumo,.report .mapa{grid-column:1/-1}
+  .report>header{flex-wrap:nowrap}
+  .report h1{font-size:22px}
+  .report header p{margin:2px 0 0;font-size:11px}
+  .report h2{margin:0 0 6px;font-size:12px}
+  .report h2 small{font-size:10px}
+  .report h3{margin:0 0 3px;font-size:10px}
+
+  .report .resumo{flex-wrap:nowrap;padding:8px 0}
+  .resumo>div{padding:0 24px}
+  .resumo dt,.resumo small{font-size:10px}
+  .resumo dd{font-size:18px;gap:6px}
+
+  .colunas,.colunas>div{display:contents}
+  .report section{grid-column:1;break-inside:avoid}
+  .report .mapa{grid-column:1/-1;grid-row:5}
+  .report .diario{grid-column:2;grid-row:3/span 2}
+
+  .fases{gap:5px}
+  .fases li{grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:10px}
+  .fase{font-size:11px}
+  .fase small{font-size:9px}
+  .trilho{height:22px;margin-right:38px}
+  .trilho .publicado{height:8px}
+  .trilho .real,.trilho .proj{top:12px;height:10px}
+  .escala{height:11px;margin-right:38px}
+  .escala span{font-size:8px;line-height:11px}
+  .fases .eixo{margin-bottom:-2px}
+  .trilho .hoje{top:-3px;bottom:-3px}
+  .trilho .feito{top:10px;font-size:11px;line-height:13px}
+  .report .legenda{gap:3px 14px;margin:6px 0 0;padding:5px 0 0;font-size:9px}
+  .report .legenda b{font-size:10px}
+  .report .legenda i{width:20px;height:8px}
+  .report .legenda .cor{width:8px;height:8px}
+  .report .curva+.legenda,.report .mapa .legenda{border-top:0}
+
+  /* no PDF, dia futuro sem anotação não traz informação */
+  .diario tr.vazio{display:none}
+  .curva.tela{display:none}
+  .curva.papel{display:block}
+
+  /* mapa: o fundo à esquerda, as demais seções à direita, legenda embaixo */
+  .mapa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:22px;align-items:start}
+  .mapa>h2,.mapa>.legenda{grid-column:1/-1}
+  .mapa .piso{grid-column:1}
+  .mapa .outras{grid-column:2;gap:8px;margin-top:0}
+  .frente,.lados{gap:6px 10px}
+  .secao{gap:2px}
+  .secao h4{font-size:6px;margin:0 0 1px}
+  .grade-chapas{gap:1px}
+  .chapa{min-height:5px;font-size:7px}
+
+  .diario .rolagem{max-height:none;overflow:visible;border-bottom:0}
+  .diario table{font-size:10px}
+  .diario th{position:static;padding:0 5px 3px;font-size:9px}
+  .diario td{padding:1px 5px;line-height:1.2}
+  .diario input,.diario textarea{min-height:0;padding:0;border:0;font:inherit;line-height:1.2;appearance:textfield;overflow:hidden}
+  .diario input{width:30px}
+  .diario textarea{min-width:0}
+  .diario textarea::placeholder{color:transparent}
+}

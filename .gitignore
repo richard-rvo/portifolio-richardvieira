@@ -1,0 +1,35 @@
+# Dependências e build
+node_modules
+dist
+coverage
+*.local
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Segredos e ambiente (URL de planilha, senhas, tokens)
+.env*
+.vercel
+
+# Arquivos locais de assistentes
+.claude/
+CLAUDE.local.md
+
+# Documentos e dados de trabalho: nunca versionar.
+# A demo só usa dados fictícios em src/dados/; qualquer planilha, cronograma,
+# relatório ou exportação real fica fora do repositório.
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.mpp
+*.pbix
+*.pdf
+*.docx
+*.pptx
+privado/
+dados-reais/

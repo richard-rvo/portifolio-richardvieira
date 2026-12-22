@@ -1,0 +1,143 @@
+/* identidade: branco, grafite, laranja (Vagão 02), magenta (Vagão 01), Montserrat */
+:root{color-scheme:light;--bg:#F5F5F5;--ln:#D9D9D9;--ink:#2B2B2B;--mu:#5A5A5A;--ye:#FF6A2B;--ye-ink:#B4461A;--mg:#A62478;
+  /* status das chapas: pendente, em andamento, trocada, reparada, substituída */
+  --em:#F42A3C;--am:#E09A00;--ok:#7A8794;--rp:#A6A6A6;--sb:#3F464D;--em-ink:#C81E2E}
+::selection{background:#FFD9C7;color:var(--ink)}
+html{accent-color:var(--ye);scrollbar-color:#C4C4C4 transparent}
+*{box-sizing:border-box;min-width:0}
+html,body,#root{height:100%;margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ye);outline-offset:2px}
+input,textarea{font:inherit;color:var(--ink)}
+.mu{color:var(--mu);font-size:14px}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ln);background:#fff}
+.btn:hover{border-color:#A6A6A6}
+
+/* ---------- casca: barra à esquerda + conteúdo ---------- */
+.app{display:grid;grid-template-columns:68px minmax(0,1fr);height:100%}
+.app>main{grid-column:2;grid-row:1}
+.menu{grid-column:1;grid-row:1;position:relative;z-index:8;display:flex;flex-direction:column;align-items:center;gap:20px;padding:14px 0;background:#fff;border-right:1px solid var(--ln)}
+.menu nav,.menu-acoes,.menu-pe{display:grid;justify-items:center;gap:6px}
+.menu-acoes{border-top:1px solid var(--ln);padding-top:14px}
+.menu-pe{margin-top:auto;gap:12px}
+.marca{display:block;height:40px;border-radius:10px}
+.marca img{display:block}
+.menu button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--mu)}
+.menu button:hover{background:var(--bg);color:var(--ink)}
+.menu button[aria-current=page]{background:#FFE9DF;color:var(--ye-ink)}
+.menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.autor{display:grid;place-items:center;width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.02em;cursor:default}
+.autor:hover{background:var(--ink);color:#fff}
+.sync{display:grid;place-items:center;gap:4px;min-width:28px;min-height:20px}
+.alerta{font:700 10px/1 Montserrat,sans-serif;color:var(--em)}
+.sync::before{content:"";width:9px;height:9px;border-radius:50%;background:#3F9A4F}
+.sync-salvando::before,.sync-carregando::before{background:var(--am)}
+.sync-local::before{background:var(--rp)}
+.sync-senha::before{background:var(--am);box-shadow:0 0 0 4px #E6A00033}
+.sync-offline::before{background:var(--em);box-shadow:0 0 0 4px #F42A3C33}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* nome que aparece ao passar o mouse ou focar */
+.menu [data-nome]{position:relative}
+.menu [data-nome]::after{content:attr(data-nome);position:absolute;left:calc(100% + 14px);top:50%;translate:0 -50%;padding:8px 10px;border-radius:6px;background:var(--ink);color:#fff;font:600 12px/1 Montserrat,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s ease-out,visibility .15s}
+.menu [data-nome]:hover::after,.menu [data-nome]:focus-visible::after{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.menu [data-nome]::after{transition:none}}
+
+.dia-registro{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--ln);border-radius:999px;background:#fff;font-size:13px;color:var(--mu)}
+.dia-registro button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:600;color:var(--mu)}
+.dia-registro button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dia-registro input{min-height:34px;border:1px solid var(--ln);border-radius:6px;padding:0 6px;font-size:13px}
+/* lançando um dia que não é hoje: fica em destaque para não passar despercebido */
+.dia-registro.outro{border-color:var(--ye);background:#FFF3EC;color:var(--ye-ink)}
+.dia-registro.outro button[aria-pressed=true]{background:var(--ye-ink)}
+.toggle{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--ln);border-radius:999px;background:#fff}
+.toggle button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:600;color:var(--mu);white-space:nowrap}
+.toggle button:hover{color:var(--ink)}
+.toggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+.toggle button[data-vagao=vagao-01][aria-pressed=true]{background:var(--mg)}
+.toggle button[data-vagao=vagao-02][aria-pressed=true]{background:var(--ye-ink)}
+
+.aviso{position:fixed;z-index:10;top:12px;left:50%;transform:translateX(-50%);max-width:min(560px,calc(100% - 32px));display:flex;align-items:center;gap:8px;background:#FFF3EC;border:1px solid var(--am);border-radius:8px;padding:4px 4px 4px 14px;font-size:15px}
+.fechar{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--mu)}
+
+/* ---------- 3D ---------- */
+#cena{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 40% 30%,#fff 0%,#E9E9E9 75%)}
+.topo{position:absolute;top:16px;left:16px;right:16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;pointer-events:none;z-index:3}
+.topo>*{pointer-events:auto}
+.dica{position:absolute;left:16px;bottom:16px;z-index:3;font-size:14px;color:var(--mu);background:#FFFFFFe6;padding:6px 10px;border-radius:6px;max-width:calc(100% - 32px);pointer-events:none}
+.cartao{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:#FFFFFFf2;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;font-size:14px;min-width:200px;max-width:280px;box-shadow:0 6px 18px #0002}
+.cartao[hidden]{display:none}
+.cid{font:700 18px/1.2 Montserrat,sans-serif}
+.st{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.obs{font-style:italic;overflow-wrap:anywhere}
+.ficha{position:absolute;z-index:5;right:16px;bottom:16px;width:min(340px,calc(100% - 32px));background:#fff;border:1px solid var(--ln);border-radius:10px;padding:14px;box-shadow:0 10px 30px #0002;display:grid;gap:10px}
+.fh{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.fh .fechar{margin:-10px -10px 0 0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:7px;border:1px solid var(--ln);background:#fff;font-size:14px;padding:4px}
+.seg button[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:#FFF3EC}
+.seg kbd{font:600 12px Montserrat,sans-serif;border:1px solid var(--ln);border-radius:4px;padding:0 5px}
+.ficha label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--mu)}
+.ficha label.col{flex-direction:column;align-items:stretch;gap:4px}
+.ficha input,.ficha textarea{font-size:16px;background:#fff;border:1px solid var(--ln);border-radius:6px;padding:8px;min-height:44px;resize:vertical}
+.ficha input:disabled{opacity:.5}
+.tags{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.tag{position:absolute;left:0;top:0;background:#FFFFFFe6;border:1px solid var(--ln);border-radius:6px;padding:3px 8px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .25s ease-out,border-color .2s}
+.tag.vis{opacity:1}
+.tag b{font:700 15px Montserrat,sans-serif;margin-left:6px;color:var(--ye-ink)}
+.tag.on{border-color:var(--ye)}
+.tag-vagao{font:600 15px Montserrat,sans-serif;padding:5px 10px}
+.secao-aberta{padding:6px 12px;border:1px solid var(--ln);border-radius:999px;background:#FFFFFFe6;font-size:14px}
+.processo{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn.quente{border-color:var(--ye);background:linear-gradient(#FFF3EC,#FFE6D9);color:#A8461C}
+.btn.agua{border-color:#5FB0E8;background:linear-gradient(#EEF7FD,#DDEFFB);color:#1F5F8B}
+.andamento{display:grid;gap:6px;min-width:180px;background:#FFFFFFe6;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--mu)}
+.andamento .barra{height:6px;border-radius:3px;background:#E8E8E8;overflow:hidden}
+.andamento .barra i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:var(--em)}
+.andamento .barra.apagando i{background:#5FB0E8}
+@media(prefers-reduced-motion:reduce){.tag{transition:none}}
+
+/* celular em pé, ou deitado (pouca altura): a barra vai para baixo */
+@media(max-width:600px),(max-height:500px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .app>main{grid-column:1}
+  .menu{grid-row:2;flex-direction:row;gap:6px;padding:6px 8px;border-right:0;border-top:1px solid var(--ln)}
+  .menu nav,.menu-acoes,.menu-pe{display:flex;align-items:center;gap:2px}
+  .menu-acoes{border-top:0;border-left:1px solid var(--ln);padding:0 0 0 6px}
+  .menu-pe{margin:0 0 0 auto;gap:4px}
+  .marca{height:32px}
+  .marca img{width:32px;height:32px}
+  .menu button{width:40px}
+  .menu [data-nome]::after{left:0;top:auto;bottom:calc(100% + 10px);translate:none}
+  .menu-pe [data-nome]::after{left:auto;right:0}
+  .menu{padding-bottom:max(6px,env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none}
+  .dica{display:none}
+  /* 3D: controles mais compactos, no máximo duas linhas, e o ciclo do coque no canto de baixo */
+  .topo{top:10px;left:10px;right:10px;gap:8px}
+  .toggle button{min-height:36px;padding:0 12px;font-size:13px}
+  .dia-registro{padding:3px 4px 3px 10px;gap:4px}
+  .dia-registro span{font-size:12px}
+  .dia-registro button{min-height:32px;padding:0 10px}
+  .dia-registro input{min-height:32px;max-width:8.5em}
+  .topo .btn{min-height:38px;padding:6px 12px;font-size:14px}
+  .processo{position:fixed;z-index:3;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));margin:0}
+  .andamento{min-width:150px}
+  .tag{font-size:11px;padding:1px 5px;border-radius:5px}
+  .tag b{font-size:12px;margin-left:3px}
+  .tag-vagao{font-size:13px;padding:4px 8px}
+  .cartao{display:none}
+  .ficha{left:10px;right:10px;bottom:10px;width:auto;max-height:calc(100% - 20px);overflow-y:auto}
+}
+/* toque: os atalhos de teclado da ficha não se aplicam */
+@media(pointer:coarse){.seg kbd{display:none}}
+@media(max-width:420px){
+  /* em pé, no celular: o rótulo do dia vira só "Dia" para caber numa linha */
+  .dia-registro span{font-size:0}
+  .dia-registro span::before{content:"Dia";font-size:12px}
+}
+
+/* ---------- demo ---------- */
+.selo-demo{margin-top:-12px;padding:3px 6px;border-radius:4px;background:#FFE9DF;color:var(--ye-ink);font:700 10px/1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:default}
+@media(max-width:600px),(max-height:500px){.selo-demo{display:none}}

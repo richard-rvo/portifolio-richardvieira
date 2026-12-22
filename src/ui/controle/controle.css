@@ -1,0 +1,51 @@
+/* Controle físico-financeiro: reaproveita a folha do report (cabeçalho, faixa, colunas, curva). */
+.controle .curva .custo{fill:none;stroke:var(--ink);stroke-width:2.25;stroke-linejoin:round}
+.controle .curva .ponto-custo{fill:var(--ink)}
+.controle .curva .custo-texto{fill:var(--ink)}
+.controle .traco.custo{border-top:2.5px solid var(--ink)}
+.controle .barras rect[data-vagao=vagao-01]{fill:var(--mg)}
+.controle .barras rect[data-vagao=vagao-02]{fill:var(--ye)}
+.controle .barras .parcial rect{opacity:.45}
+.controle .barras .meta{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.controle .barras .media{fill:none;stroke:var(--em-ink);stroke-width:2;stroke-linejoin:round}
+.controle .cor[data-vagao=vagao-01]{background:var(--mg)}
+.controle .cor[data-vagao=vagao-02]{background:var(--ye)}
+.controle .traco.meta{border-top:2px dashed var(--ink)}
+.controle .traco.media{border-top:2px solid var(--em-ink)}
+.controle .nota{margin:10px 0 0;font-size:13px;color:var(--mu);max-width:68ch}
+.controle .positivo{color:#2F7D3E}
+
+.controle .tabela{overflow-x:auto}
+.controle table{width:100%;border-collapse:collapse;font-size:14px}
+.controle th{text-align:left;font-size:12px;font-weight:600;color:var(--mu);padding:0 8px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.controle td{padding:10px 8px;border-bottom:1px solid #EEE;vertical-align:top}
+.controle td small{display:block;font-size:12px;font-weight:500;color:var(--mu);margin-top:2px}
+.cenarios td:not(:first-child){white-space:nowrap}
+.cenarios tr.melhor{background:#FFF3EC}
+.cenarios tr.melhor td:first-child{box-shadow:inset 3px 0 0 var(--ye)}
+.recomendacao{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--ye);background:#FFF8F4;font-size:14px;line-height:1.5}
+.recomendacao b{color:var(--ye-ink)}
+
+.extras{list-style:none;margin:0;padding:0;display:grid;font-size:14px}
+.extras li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;padding:8px 0;border-bottom:1px solid #EEE}
+.extras time{color:var(--mu)}
+
+.riscos th.largo{width:34%}
+.riscos .status{text-transform:capitalize;white-space:nowrap;color:var(--mu)}
+.nivel{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 6px;border-radius:4px;font-weight:700;font-size:13px}
+.nivel.alto{background:#FCE3E5;color:var(--em-ink)}
+.nivel.medio{background:#FFF1D1;color:#8A5A00}
+.nivel.baixo{background:#ECEFF1;color:var(--sb)}
+.nivel.oportunidade{background:#E3F2E6;color:#2F7D3E}
+.selo{display:inline-block;margin:0 6px 2px 0;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;vertical-align:1px}
+.selo.oportunidade{background:#E3F2E6;color:#2F7D3E}
+
+.metodo{border-top:1px solid var(--ln);padding-top:14px;font-size:14px}
+.metodo summary{cursor:pointer;font-weight:700;font-size:15px}
+.metodo ul{margin:12px 0 0;padding-left:18px;display:grid;gap:8px;max-width:90ch;color:var(--ink)}
+.metodo code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:4px}
+
+@media(max-width:600px){
+  .controle .resumo>div{padding:0 16px}
+  .controle .resumo dd{font-size:22px}
+}

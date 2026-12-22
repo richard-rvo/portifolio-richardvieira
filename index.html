@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Richard Vieira · Planejamento e controle de paradas industriais</title>
+    <meta name="description" content="Engenheiro de Controle e Automação. Planejamento e controle de paradas de manutenção: cronograma, curva S física e financeira, indicadores, cenários e riscos. Com uma demo navegável." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta property="og:title" content="Richard Vieira · Planejamento e controle de paradas industriais" />
+    <meta property="og:description" content="Cronograma, curva S física e financeira, indicadores, cenários e riscos, numa demo navegável." />
+    <meta property="og:image" content="./capturas/controle.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/portfolio/portfolio.css" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+      <span class="sigla" aria-hidden="true">RV</span>
+      <nav aria-label="Seções">
+        <a href="#caso">O caso</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="abertura">
+        <div class="apresentacao">
+          <h1>Richard Vieira</h1>
+          <p class="cargo">Engenheiro de Controle e Automação, no planejamento e controle de paradas industriais</p>
+          <p class="lead">Planejo paradas de manutenção em coqueria: cronograma, linha de base, avanço físico e indicadores. Quando a planilha não responde rápido o bastante, construo a ferramenta. Esta é uma delas, aberta para você navegar com dados fictícios.</p>
+          <p class="acoes">
+            <a class="botao primario" href="./demo/">Abrir a demo</a>
+            <a class="botao" href="https://wa.me/5585981444246">WhatsApp</a>
+          </p>
+        </div>
+
+        <figure class="grafico-abertura" id="curva-abertura">
+          <svg viewBox="0 0 560 340" role="img" aria-labelledby="curva-titulo">
+            <title id="curva-titulo">Curva S financeira da demo: valor planejado, valor agregado e custo real acumulados</title>
+          </svg>
+          <figcaption>
+            <span class="indice"><b data-k="idp">—</b> IDP, prazo</span>
+            <span class="indice"><b data-k="idc">—</b> IDC, custo</span>
+            <span class="nota-curva">Curva S financeira da demo em <span data-k="hoje">20/01/2026</span>. Valores fictícios.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="caso" id="caso" aria-labelledby="caso-titulo">
+        <div class="texto">
+          <h2 id="caso-titulo">Dois vagões, um de cada vez, sem parar a produção</h2>
+          <p>Os carros de apagamento levam o coque incandescente do forno até a torre de apagamento. Com as chapas de fundo gastas, os dois precisavam de reparo, mas só um podia sair de operação por vez. São 499 chapas em cinco pacotes, meta de 12 por dia útil e desvios quase diários: chuva, falta de consumível, guindaste deslocado para emergência, solda reprovada.</p>
+          <p>Montei o cronograma de linha de base e uma ferramenta web em que cada chapa reparada é marcada no computador ou no celular. Dessas marcações saem sozinhos o report diário, a curva S, o diário de desvios e o PDF para a liderança, sem consolidar planilhas à mão.</p>
+          <p>Para esta demo, acrescentei a camada financeira que um controle de empreendimento pede: orçamento por pacote, valor agregado, forecast por cenário e registro de riscos.</p>
+        </div>
+
+        <ul class="telas" aria-label="Telas da demo">
+          <li>
+            <a href="./demo/#/controle"><img src="./capturas/controle.png" alt="Tela de controle físico-financeiro: IDP, IDC, curva S financeira, produtividade e cenários" width="1200" height="750" loading="lazy" /></a>
+            <h3><a href="./demo/#/controle">Controle físico-financeiro</a></h3>
+            <p>IDP e IDC, curva S financeira, produtividade contra a meta, três cenários de término com recomendação e registro de riscos.</p>
+          </li>
+          <li>
+            <a href="./demo/#/vagao-01/report"><img src="./capturas/report.png" alt="Report físico do Vagão 01: situação, avanço por pacote, curva S e diário de desvios" width="1200" height="750" loading="lazy" /></a>
+            <h3><a href="./demo/#/vagao-01/report">Report físico</a></h3>
+            <p>Situação de cada vagão, avanço por pacote contra o publicado, curva S física e o diário com o motivo de cada desvio.</p>
+          </li>
+          <li>
+            <a href="./demo/"><img src="./capturas/modelo.png" alt="Os dois vagões em 3D, com as chapas coloridas pelo status" width="1200" height="750" loading="lazy" /></a>
+            <h3><a href="./demo/">Modelo 3D</a></h3>
+            <p>Os dois vagões com as chapas coloridas pelo status. Abra uma seção e marque o que foi feito no dia.</p>
+          </li>
+          <li>
+            <a href="./demo/#/timeline"><img src="./capturas/timeline.png" alt="Gantt da contingência com previsto e realizado de cada pacote e marcos de longo prazo" width="1200" height="750" loading="lazy" /></a>
+            <h3><a href="./demo/#/timeline">Timeline</a></h3>
+            <p>Gantt da contingência com previsto e realizado de cada pacote, e os marcos até o projeto CAPEX de substituição.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contato" id="contato" aria-label="Contato">
+        <p class="acoes">
+          <a class="botao primario" href="https://wa.me/5585981444246">WhatsApp (85) 98144-4246</a>
+          <a class="botao" href="mailto:richardvieirarvo@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">richardvieirarvo@gmail.com</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>A demo usa datas, quantidades, custos e ocorrências fictícios e não representa dados de nenhuma empresa. O modelo 3D é aproximado.</p>
+    </footer>
+
+    <script type="module" src="/src/portfolio/main.ts"></script>
+  </body>
+</html>

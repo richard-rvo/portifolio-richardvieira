@@ -1,0 +1,92 @@
+/* Apresentação: a mesma identidade da demo (branco, grafite, laranja, Montserrat). */
+:root{color-scheme:light;--ink:#2B2B2B;--mu:#5A5A5A;--ln:#D9D9D9;--bg:#F5F5F5;--ye:#FF6A2B;--ye-ink:#B4461A;--mg:#A62478;--largura:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;accent-color:var(--ye)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.6 Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:#FFD9C7}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ye);outline-offset:3px;border-radius:4px}
+.pular{position:absolute;left:16px;top:-60px;padding:10px 14px;background:var(--ink);color:#fff;border-radius:6px;z-index:10}
+.pular:focus{top:12px}
+
+.topo,main>section,footer{width:min(var(--largura),100% - 48px);margin-inline:auto}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.sigla{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;font:800 13px/1 Montserrat,sans-serif;letter-spacing:.02em}
+.topo nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;font-weight:600}
+.topo nav a{text-decoration:none;color:var(--mu);padding:6px 0}
+.topo nav a:hover{color:var(--ink)}
+
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font:800 clamp(28px,3.4vw,40px)/1.12 Montserrat,sans-serif;letter-spacing:-.02em;max-width:22ch}
+h3{font:700 17px/1.35 Montserrat,sans-serif}
+p{margin:0}
+.intro{margin-top:12px;color:var(--mu);max-width:62ch}
+main>section{padding:96px 0 0}
+
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;border:1.5px solid var(--ink);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .15s ease-out,color .15s ease-out}
+.botao:hover{background:var(--ink);color:#fff}
+.botao.primario{background:var(--ye-ink);border-color:var(--ye-ink);color:#fff}
+.botao.primario:hover{background:#963A15;border-color:#963A15}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- abertura ---------- */
+.abertura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-top:48px!important}
+h1{font:800 clamp(52px,7.4vw,104px)/.95 Montserrat,sans-serif;letter-spacing:-.045em}
+.cargo{margin-top:18px;font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.4;max-width:30ch}
+.lead{margin-top:22px;color:var(--mu);max-width:52ch}
+.apresentacao .acoes{margin-top:30px}
+
+.grafico-abertura{margin:0;padding:24px 0 0;border-top:3px solid var(--ink)}
+.grafico-abertura svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico-abertura .base{stroke:var(--ln)}
+.grafico-abertura .hoje{stroke:var(--ink);stroke-dasharray:2 4}
+.grafico-abertura .eixo{fill:var(--mu);font:500 12px Montserrat,sans-serif}
+.grafico-abertura .linha{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.grafico-abertura .linha.vp{stroke:#9A9A9A;stroke-width:2;stroke-dasharray:.012 .008;stroke-dashoffset:0}
+.grafico-abertura .linha.cr{stroke:var(--ink);stroke-width:2.5}
+.grafico-abertura .linha.va{stroke:var(--ye);stroke-width:4}
+.grafico-abertura .ponto{opacity:0}
+.grafico-abertura .ponto.va{fill:var(--ye)}
+.grafico-abertura .ponto.cr{fill:var(--ink)}
+.grafico-abertura .rotulo{font:700 13px Montserrat,sans-serif;opacity:0}
+.grafico-abertura .rotulo.vp{fill:var(--mu)}
+.grafico-abertura .rotulo.va{fill:var(--ye-ink)}
+.grafico-abertura .rotulo .valor{font-weight:500;fill:var(--mu)}
+/* o único movimento da página: o planejado já está lá; o agregado e o custo real se desenham uma vez */
+.desenhar .linha{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)}
+.desenhar .ponto,.desenhar .rotulo{opacity:1;transition:opacity .4s ease-out 1.4s}
+@media(prefers-reduced-motion:reduce){
+  .grafico-abertura .linha{stroke-dashoffset:0;transition:none!important}
+  .grafico-abertura .ponto,.grafico-abertura .rotulo{opacity:1;transition:none!important}
+}
+.grafico-abertura figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;margin-top:18px;padding-top:14px;border-top:1px solid var(--ln);font-size:14px;color:var(--mu)}
+.indice b{font:800 28px/1 Montserrat,sans-serif;color:var(--ink);margin-right:6px}
+.nota-curva{flex-basis:100%}
+
+/* ---------- o caso ---------- */
+.caso .texto{display:grid;gap:16px;max-width:66ch}
+.caso .texto h2{margin-bottom:8px}
+.telas{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px}
+.telas img{display:block;width:100%;height:auto;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.telas a:has(img){display:block;border-radius:8px}
+.telas a:has(img):hover img{border-color:var(--ink)}
+.telas h3{margin-top:16px}
+.telas h3 a{text-decoration:none}
+.telas h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.telas p{margin-top:4px;font-size:15px;color:var(--mu);max-width:56ch}
+
+/* ---------- contato ---------- */
+.contato{padding-bottom:96px!important}
+.contato .acoes{margin-top:0}
+footer{padding:22px 0 40px;border-top:1px solid var(--ln);font-size:13px;color:var(--mu)}
+
+@media(max-width:900px){
+  .abertura{grid-template-columns:minmax(0,1fr);gap:40px}
+  .telas{grid-template-columns:minmax(0,1fr)}
+  main>section{padding-top:72px}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .topo nav{display:none}
+}
